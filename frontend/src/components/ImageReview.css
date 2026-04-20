@@ -1,0 +1,276 @@
+/* ImageReview.css - Styling for the image review component */
+
+.review-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  transition: width 0.3s ease;
+}
+
+.review-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 1200px) {
+  .review-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Image Section */
+.image-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.image-section h3 {
+  margin: 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  background: #f5f5f5;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 600px;
+}
+
+.review-image {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+.boxes-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Controls Section */
+.controls-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.confidence-info {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 6px;
+  border-left: 4px solid #4CAF50;
+}
+
+.confidence-info p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.confidence-info strong {
+  color: #333;
+}
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-accept {
+  background: #4CAF50;
+  color: white;
+}
+
+.btn-accept:hover:not(:disabled) {
+  background: #45a049;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.btn-correct {
+  background: #2196F3;
+  color: white;
+}
+
+.btn-correct:hover:not(:disabled) {
+  background: #0b7dda;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.btn-reject {
+  background: #f44336;
+  color: white;
+}
+
+.btn-reject:hover:not(:disabled) {
+  background: #da190b;
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+}
+
+.btn-secondary {
+  background: #757575;
+  color: white;
+  flex: 1;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #616161;
+  box-shadow: 0 4px 12px rgba(117, 117, 117, 0.3);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Feedback Message */
+.feedback-message {
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+  margin: 0;
+  animation: slideIn 0.2s ease;
+}
+
+.feedback-message.success {
+  background: #c8e6c9;
+  color: #1b5e20;
+}
+
+.feedback-message.error {
+  background: #ffcdd2;
+  color: #b71c1c;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigation */
+.navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .review-container {
+    padding: 10px;
+  }
+
+  .review-content {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .btn {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+
+  .confidence-info {
+    padding: 10px;
+  }
+
+  .confidence-info p {
+    font-size: 13px;
+  }
+}
+
+/* Empty Review State */
+.empty-review {
+  background: white;
+  padding: 60px 40px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.empty-review h3 {
+  color: #4CAF50;
+  font-size: 28px;
+  margin: 0 0 20px 0;
+}
+
+.empty-review p {
+  color: #555;
+  font-size: 16px;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.empty-review ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  color: #555;
+  text-align: left;
+  display: inline-block;
+}
+
+.empty-review li {
+  padding: 10px 20px;
+  margin: 5px 0;
+  background: #f5f5f5;
+  border-radius: 6px;
+  border-left: 4px solid #4CAF50;
+}
